@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { arrayMove } from '@dnd-kit/sortable'
 import { useStoredState } from '@/hooks/use-stored-state'
 import { acoesGrupos, gruposDe, type GrupoTreinos } from './grupos/estado'
@@ -35,6 +36,8 @@ type EstadoAtual = {
 
 const INICIAL_ATUAL: EstadoAtual = { copias: {} }
 
+const nomesDe = (treinos: Treino[]) => treinos.flatMap((treino) => treino.exercicios.map(({ nome }) => nome))
+
 const salvarNaLista = <T extends { id: string }>(lista: T[], item: T) =>
   lista.some((atual) => atual.id === item.id)
     ? lista.map((atual) => (atual.id === item.id ? item : atual))
@@ -48,6 +51,13 @@ export const useMeuTreino = () => {
   const grupo = grupos.find(({ id }) => id === meu.grupoAtivo) ?? grupos[0]
   const copiaAtiva = atual ? copias[atual] : undefined
   const treinos = copiaAtiva?.treinos ?? grupo.treinos
+  const nomesExercicios = useMemo(
+    () => [
+      ...gruposDe(meu.treinos, meu.grupos).flatMap((item) => nomesDe(item.treinos)),
+      ...Object.values(copias).flatMap((copia) => nomesDe(copia.treinos)),
+    ],
+    [meu.treinos, meu.grupos, copias],
+  )
 
   const salvarGrupos = (novos: GrupoTreinos[], grupoAtivo = grupo.id) =>
     atualizarMeu({ treinos: [], grupos: novos, grupoAtivo })
@@ -63,6 +73,7 @@ export const useMeuTreino = () => {
 
   return {
     treinos,
+    nomesExercicios,
     grupos,
     grupo,
     selecionarGrupo: (id: string) => atualizarMeu({ grupoAtivo: id }),

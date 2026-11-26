@@ -16,6 +16,8 @@ export type ExerciseHistory = {
   lastVolume: number
 }
 
+export const exerciseKey = (name: string) => name.trim().toLowerCase()
+
 const byMostRecent = (a: DatedEntry, b: DatedEntry) =>
   b.date.localeCompare(a.date) || b.order - a.order
 
@@ -30,7 +32,7 @@ export const buildHistories = (sessions: SessionMap): ExerciseHistory[] => {
   const grouped = new Map<string, DatedEntry[]>()
 
   for (const item of flattenEntries(sessions)) {
-    const key = item.entry.name.trim().toLowerCase()
+    const key = exerciseKey(item.entry.name)
     grouped.set(key, [...(grouped.get(key) ?? []), item])
   }
 
@@ -57,13 +59,31 @@ export const findLastEntry = (
   name: string,
   excludeDate?: string,
 ): DatedEntry | null => {
-  const key = name.trim().toLowerCase()
+  const key = exerciseKey(name)
   if (!key) return null
   return (
     flattenEntries(sessions).find(
       (item) =>
-        item.entry.name.trim().toLowerCase() === key &&
+        exerciseKey(item.entry.name) === key &&
         item.date !== excludeDate,
     ) ?? null
   )
+}
+
+export const findLastEntries = (sessions: SessionMap): Map<string, DatedEntry> => {
+  const last = new Map<string, DatedEntry>()
+  for (const item of flattenEntries(sessions)) {
+    const key = exerciseKey(item.entry.name)
+    if (!last.has(key)) last.set(key, item)
+  }
+  return last
+}
+
+export const mergeExerciseNames = (...lists: string[][]) => {
+  const names = new Map<string, string>()
+  for (const name of lists.flat()) {
+    const key = exerciseKey(name)
+    if (key && !names.has(key)) names.set(key, name.trim())
+  }
+  return [...names.values()].sort((a, b) => a.localeCompare(b, 'pt-BR'))
 }

@@ -27,5 +27,11 @@ export const exerciseVolume = (entry: ExerciseEntry) => totalVolume(entry.sets)
 
 export const round = (value: number) => Math.round(value * 100) / 100
 
-export const formatWeight = (value: number) =>
-  `${value.toLocaleString('pt-BR', { maximumFractionDigits: 2 })} kg`
+const formatNumber = (value: number) => value.toLocaleString('pt-BR', { maximumFractionDigits: 2 })
+
+export const formatWeight = (value: number) => `${formatNumber(value)} kg`
+
+export const formatWeights = (sets: WorkoutSet[]) => {
+  const weights = [...new Set(sets.map((set) => set.weight))]
+  return `${weights.map(formatNumber).join(' / ')} kg`
+}

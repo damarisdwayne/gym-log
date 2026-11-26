@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { mergeExerciseNames } from '@/lib/progress'
 import { loadSessions, saveSessions } from '@/lib/storage'
 import type { ExerciseEntry, Session, SessionMap } from '@/types'
 
@@ -50,13 +51,11 @@ export const useSessions = () => {
 
   const exerciseNames = useMemo(
     () =>
-      [
-        ...new Set(
-          Object.values(sessions)
-            .flat()
-            .map((entry) => entry.name),
-        ),
-      ].sort((a, b) => a.localeCompare(b, 'pt-BR')),
+      mergeExerciseNames(
+        Object.values(sessions)
+          .flat()
+          .map((entry) => entry.name),
+      ),
     [sessions],
   )
 

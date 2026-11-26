@@ -11,14 +11,14 @@ import { AppMenu } from '@/components/app-menu'
 import { BottomNav, type NavItem } from '@/components/bottom-nav'
 import { DataActions } from '@/components/data-actions'
 import { ExerciseForm } from '@/components/exercise-form'
-import { Fichas } from '@/components/fichas'
+import { Fichas, useMeuTreino } from '@/components/fichas'
 import { History } from '@/components/history'
 import { Nutricao } from '@/components/nutricao'
 import { Progress } from '@/components/progress'
 import { Saude } from '@/components/saude'
 import { Sheet } from '@/components/ui/sheet'
 import { todayISO } from '@/lib/date'
-import { buildHistories } from '@/lib/progress'
+import { buildHistories, findLastEntries, mergeExerciseNames } from '@/lib/progress'
 import { useHashRoute } from '@/hooks/use-hash-route'
 import { useSessions } from '@/hooks/use-sessions'
 import type { ExerciseEntry } from '@/types'
@@ -46,7 +46,7 @@ export const App = () => {
   const {
     sessions,
     orderedSessions,
-    exerciseNames,
+    exerciseNames: registeredNames,
     addExercise,
     removeExercise,
     replaceAll,
@@ -55,7 +55,13 @@ export const App = () => {
 
   const [primeiro, subpagina] = segmentos
   const tab: TabValue = ehTab(primeiro) ? primeiro : 'history'
+  const meuTreino = useMeuTreino()
   const histories = useMemo(() => buildHistories(sessions), [sessions])
+  const ultimosRegistros = useMemo(() => findLastEntries(sessions), [sessions])
+  const exerciseNames = useMemo(
+    () => mergeExerciseNames(registeredNames, meuTreino.nomesExercicios),
+    [registeredNames, meuTreino.nomesExercicios],
+  )
 
   const irPara = (destino: TabValue) => {
     setMenuOpen(false)
@@ -87,7 +93,9 @@ export const App = () => {
           onVoltar={() => voltar('nutricao')}
         />
       )}
-      {tab === 'fichas' && <Fichas exerciseNames={exerciseNames} />}
+      {tab === 'fichas' && (
+        <Fichas meuTreino={meuTreino} exerciseNames={exerciseNames} ultimosRegistros={ultimosRegistros} />
+      )}
       {tab === 'saude' && <Saude />}
 
       <BottomNav

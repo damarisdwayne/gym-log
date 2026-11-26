@@ -6,6 +6,7 @@ import { AlcaArrastar } from './alca-arrastar'
 import { classesConjugacao, type Conjugacao } from './conjugados'
 import { ExercicioResumo } from './exercicio-resumo'
 import type { ExercicioTreino } from './types'
+import { useUltimoRegistro } from './ultimos-registros'
 
 type ExercicioItemProps = {
   posicao: number
@@ -17,6 +18,7 @@ type ExercicioItemProps = {
 export const ExercicioItem = ({ posicao, exercicio, conjugacao, onEditar }: ExercicioItemProps) => {
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } =
     useSortable({ id: exercicio.id })
+  const ultimo = useUltimoRegistro(exercicio.nome)
 
   return (
     <li
@@ -39,7 +41,7 @@ export const ExercicioItem = ({ posicao, exercicio, conjugacao, onEditar }: Exer
         onClick={() => onEditar(exercicio)}
         className="flex min-w-0 flex-1 items-center gap-3 rounded-lg px-1 py-2.5 text-left transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
       >
-        <ExercicioResumo posicao={posicao} exercicio={exercicio} grupo={conjugacao?.rotulo} />
+        <ExercicioResumo posicao={posicao} exercicio={exercicio} grupo={conjugacao?.rotulo} ultimo={ultimo} />
         <ChevronRight className="ml-auto size-4 shrink-0 text-muted-foreground" />
       </button>
     </li>
