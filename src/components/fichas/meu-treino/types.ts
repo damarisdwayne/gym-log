@@ -8,6 +8,7 @@ export type ExercicioTreino = {
   reps?: string
   descanso?: string
   obs?: string
+  substituicoes?: string[]
   foco?: MusculoSalvo[]
   auxiliares?: MusculoSalvo[]
   tecnica?: TecnicaExercicio

@@ -16,6 +16,7 @@ const linhasTreino = (treino: Treino, indice: number) => {
     ...treino.exercicios.flatMap((exercicio, posicao) => [
       ...(grupos[posicao].rotulo ? [`_${grupos[posicao].rotulo}_`] : []),
       `${grupos[posicao].noGrupo ? '↳ ' : ''}${posicao + 1}. ${exercicio.nome} — ${resumoExercicio(exercicio)}`,
+      ...(exercicio.substituicoes?.length ? [`   Substituições: ${exercicio.substituicoes.join(', ')}`] : []),
       ...(exercicio.obs ? [`   _${exercicio.obs}_`] : []),
     ]),
   ]

@@ -4,6 +4,7 @@ import type { Musculo, Musculos } from '../musculos'
 import { MusculosField } from '../musculos-field'
 import { TecnicaField } from '../tecnica'
 import { musculosDoRascunho, numeroSeries, type Rascunho } from './rascunho'
+import { SubstituicoesField } from './substituicoes-field'
 
 type CamposExercicioProps = {
   rascunho: Rascunho
@@ -72,6 +73,13 @@ export const CamposExercicio = ({ rascunho, exerciseNames, mostrarDescanso, onCh
         value={rascunho.tecnica}
         series={numeroSeries(rascunho) || 1}
         onChange={(tecnica) => alterar({ tecnica })}
+      />
+
+      <SubstituicoesField
+        chave={chave}
+        valores={rascunho.substituicoes}
+        exerciseNames={exerciseNames}
+        onChange={(substituicoes) => alterar({ substituicoes })}
       />
 
       <Campo

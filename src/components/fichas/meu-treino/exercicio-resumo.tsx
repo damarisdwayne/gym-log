@@ -1,7 +1,7 @@
-import { formatShortDate } from '@/lib/date'
 import type { DatedEntry } from '@/lib/progress'
-import { formatWeights } from '@/lib/series'
+import { SubstituicaoLinha } from './substituicao-linha'
 import type { ExercicioTreino } from './types'
+import { UltimaCarga } from './ultima-carga'
 import { resumoExercicio, resumoMusculos } from './utils'
 
 type ExercicioResumoProps = {
@@ -28,11 +28,10 @@ export const ExercicioResumo = ({ posicao, exercicio, grupo, ultimo }: Exercicio
         {musculos && <span className="text-xs text-primary">{musculos}</span>}
         {ultimo && (
           <span className="text-xs tabular-nums text-muted-foreground">
-            Última carga: <strong className="font-semibold text-foreground">{formatWeights(ultimo.entry.sets)}</strong>
-            {' · '}
-            {formatShortDate(ultimo.date)}
+            Última carga: <UltimaCarga ultimo={ultimo} />
           </span>
         )}
+        {exercicio.substituicoes?.map((nome) => <SubstituicaoLinha key={nome} nome={nome} />)}
         {exercicio.obs && <span className="text-xs italic text-accent">{exercicio.obs}</span>}
       </span>
     </>

@@ -8,10 +8,21 @@ type NameFieldProps = {
   id?: string
   value: string
   options: string[]
+  label?: string
+  placeholder?: string
+  hideLabel?: boolean
   onChange: (value: string) => void
 }
 
-export const NameField = ({ id = 'exercise-name', value, options, onChange }: NameFieldProps) => {
+export const NameField = ({
+  id = 'exercise-name',
+  value,
+  options,
+  label = 'Aparelho / exercício',
+  placeholder = 'Ex.: Leg press 45º',
+  hideLabel,
+  onChange,
+}: NameFieldProps) => {
   const [focused, setFocused] = useState(false)
 
   const term = value.trim().toLowerCase()
@@ -31,10 +42,12 @@ export const NameField = ({ id = 'exercise-name', value, options, onChange }: Na
 
   return (
     <div className="relative flex min-w-0 flex-col gap-1.5">
-      <Label htmlFor={id}>Aparelho / exercício</Label>
+      <Label htmlFor={id} className={hideLabel ? 'sr-only' : undefined}>
+        {label}
+      </Label>
       <Input
         id={id}
-        placeholder="Ex.: Leg press 45º"
+        placeholder={placeholder}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         onFocus={() => setFocused(true)}
