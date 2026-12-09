@@ -3,10 +3,10 @@ import { Check, Save } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { todayISO } from '@/lib/date'
+import { formatarData, todayISO } from '@/lib/date'
 import type { DadosCalculadora } from '../calculadora'
 import { useMedicoes } from './use-medicoes'
-import { criarMedicao, formatarData } from './utils'
+import { criarMedicao } from './utils'
 
 type SalvarMedicaoProps = {
   dados: DadosCalculadora

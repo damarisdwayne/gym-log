@@ -20,8 +20,3 @@ export const criarMedicao = (
   }
   return { data, valores }
 }
-
-export const formatarData = (iso: string) => {
-  const [ano, mes, dia] = iso.split('-')
-  return `${dia}/${mes}/${ano.slice(2)}`
-}

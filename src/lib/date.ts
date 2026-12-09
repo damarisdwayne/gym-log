@@ -18,6 +18,11 @@ export const formatShortDate = (iso: string) => {
   return `${day}/${month}`
 }
 
+export const formatarData = (iso: string) => {
+  const [ano, mes, dia] = iso.split('-')
+  return `${dia}/${mes}/${ano.slice(2)}`
+}
+
 export const isToday = (iso: string) => iso === todayISO()
 
 export const daysBetween = (from: string, to: string) => {

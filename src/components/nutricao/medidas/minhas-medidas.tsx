@@ -2,7 +2,7 @@ import { X } from 'lucide-react'
 import { EvolucaoTable } from '../evolucao-table'
 import { CAMPOS_MEDICAO } from './constants'
 import { useMedicoes } from './use-medicoes'
-import { formatarData } from './utils'
+import { formatarData } from '@/lib/date'
 
 export const MinhasMedidas = () => {
   const { medicoes, remover } = useMedicoes()

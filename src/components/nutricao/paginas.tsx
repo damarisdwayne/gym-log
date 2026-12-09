@@ -86,7 +86,7 @@ export const PAGINAS: DefinicaoPagina[] = [
     id: 'composicao',
     emoji: '📏',
     titulo: 'Composição corporal',
-    descricao: 'Minhas medidas mês a mês e as avaliações da nutri',
+    descricao: 'Minhas medidas e fotos mês a mês e as avaliações da nutri',
     render: () => <ComposicaoPagina />,
   },
 ]
