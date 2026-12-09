@@ -27,6 +27,8 @@ export const DADOS_INICIAIS: DadosCalculadora = {
   braco: '',
   bracoEsquerdo: '',
   bracoEsquerdoContraido: '',
+  bracoDireito: '',
+  bracoDireitoContraido: '',
   ombro: '',
   torax: '',
   coxaProximal: '',
@@ -116,6 +118,16 @@ const MEDIDAS_PROTOCOLO: Medida[] = [
   {
     campo: 'bracoEsquerdoContraido',
     label: 'Braço esq. contraído',
+    dica: 'No pico do bíceps contraído',
+  },
+  {
+    campo: 'bracoDireito',
+    label: 'Braço dir. relaxado',
+    dica: 'No ponto médio do braço',
+  },
+  {
+    campo: 'bracoDireitoContraido',
+    label: 'Braço dir. contraído',
     dica: 'No pico do bíceps contraído',
   },
   {
