@@ -1,4 +1,5 @@
 import type { Ficha } from '@/components/fichas'
+import { GUIA_MEDIDAS } from './calculadora'
 import { PLANO } from './plano'
 import { EBOOKS } from './receitas'
 import { EBOOK_RS7 } from './rs7/constants'
@@ -31,6 +32,14 @@ export const ARQUIVOS: Ficha[] = [
     tipo: 'planilha',
     tamanho: '149 KB',
     arquivo: '/fichas/nutricao/evolucao-corporal.pdf',
+  },
+  {
+    id: 'nutricao-guia-medidas',
+    titulo: 'Guia de medidas',
+    descricao: 'Onde passar a fita em cada medida, com fotos',
+    tipo: 'guia',
+    tamanho: '510 KB',
+    arquivo: GUIA_MEDIDAS,
   },
   {
     id: 'nutricao-ebook-natflix',

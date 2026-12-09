@@ -7,6 +7,7 @@ type NumberFieldProps = {
   campo: CampoNumerico
   label: string
   sufixo: string
+  dica?: string
   dados: DadosCalculadora
   onChange: AtualizarCampo
 }
@@ -16,10 +17,12 @@ export const NumberField = ({
   campo,
   label,
   sufixo,
+  dica,
   dados,
   onChange,
 }: NumberFieldProps) => {
   const id = `${form}-${campo}`
+  const dicaId = dica ? `${id}-dica` : undefined
 
   return (
     <div className="flex flex-col gap-1.5">
@@ -30,6 +33,7 @@ export const NumberField = ({
           type="text"
           inputMode="decimal"
           className="pr-10 tabular-nums"
+          aria-describedby={dicaId}
           value={dados[campo]}
           onChange={(event) => onChange(campo, event.target.value)}
         />
@@ -37,6 +41,14 @@ export const NumberField = ({
           {sufixo}
         </span>
       </div>
+      {dica && (
+        <span
+          id={dicaId}
+          className="text-[11px] leading-snug text-muted-foreground"
+        >
+          {dica}
+        </span>
+      )}
     </div>
   )
 }

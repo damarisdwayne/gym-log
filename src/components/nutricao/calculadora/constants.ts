@@ -9,6 +9,8 @@ import type {
 
 export const STORAGE_KEY = 'gym-log:calculadora:v1'
 
+export const GUIA_MEDIDAS = '/fichas/nutricao/guia-medidas.pdf'
+
 export const DADOS_INICIAIS: DadosCalculadora = {
   sexo: 'feminino',
   objetivo: 'eliminar',
@@ -20,10 +22,13 @@ export const DADOS_INICIAIS: DadosCalculadora = {
   cintura: '',
   quadril: '',
   abdomen: '',
+  abdomenInferior: '',
   coxa: '',
   braco: '',
   bracoEsquerdo: '',
   bracoDireito: '',
+  bracoEsquerdoContraido: '',
+  bracoDireitoContraido: '',
   ombro: '',
   torax: '',
   coxaProximal: '',
@@ -72,32 +77,84 @@ export const REGRA_OBJETIVO: Record<Objetivo, RegraObjetivo> = {
   ganhar: { ajuste: 0.1, proteinaPorKg: 2, gorduraPorKg: 1 },
 }
 
-type Medida = { campo: CampoNumerico; label: string }
+type Medida = { campo: CampoNumerico; label: string; dica: string }
+
+const PESCOCO: Medida = {
+  campo: 'pescoco',
+  label: 'Pescoço',
+  dica: 'Logo abaixo do pomo de adão',
+}
+
+const ABDOMEN: Medida = {
+  campo: 'abdomen',
+  label: 'Abdômen',
+  dica: 'Na linha do umbigo',
+}
 
 export const MEDIDAS: Record<Sexo, Medida[]> = {
   feminino: [
-    { campo: 'pescoco', label: 'Pescoço' },
-    { campo: 'cintura', label: 'Cintura' },
-    { campo: 'quadril', label: 'Quadril' },
+    PESCOCO,
+    { campo: 'cintura', label: 'Cintura', dica: '2 cm acima do umbigo' },
+    {
+      campo: 'quadril',
+      label: 'Quadril',
+      dica: 'Na maior curvatura do bumbum',
+    },
   ],
-  masculino: [
-    { campo: 'pescoco', label: 'Pescoço' },
-    { campo: 'abdomen', label: 'Abdômen' },
-  ],
+  masculino: [PESCOCO, ABDOMEN],
 }
 
 const MEDIDAS_PROTOCOLO: Medida[] = [
-  { campo: 'bracoEsquerdo', label: 'Braço esq. relaxado' },
-  { campo: 'bracoDireito', label: 'Braço dir. relaxado' },
-  { campo: 'ombro', label: 'Ombro' },
-  { campo: 'torax', label: 'Tórax' },
-  { campo: 'coxaProximal', label: 'Coxa proximal esq.' },
-  { campo: 'panturrilha', label: 'Panturrilha relaxada' },
-  { campo: 'antebraco', label: 'Antebraço' },
-  { campo: 'punho', label: 'Punho' },
+  {
+    campo: 'abdomenInferior',
+    label: 'Abdômen inferior',
+    dica: 'Abaixo da linha do umbigo',
+  },
+  {
+    campo: 'bracoEsquerdo',
+    label: 'Braço esq. relaxado',
+    dica: 'No ponto médio do braço',
+  },
+  {
+    campo: 'bracoEsquerdoContraido',
+    label: 'Braço esq. contraído',
+    dica: 'No pico do bíceps contraído',
+  },
+  {
+    campo: 'bracoDireito',
+    label: 'Braço dir. relaxado',
+    dica: 'No ponto médio do braço',
+  },
+  {
+    campo: 'bracoDireitoContraido',
+    label: 'Braço dir. contraído',
+    dica: 'No pico do bíceps contraído',
+  },
+  {
+    campo: 'ombro',
+    label: 'Ombro',
+    dica: 'Por cima dos ombros, logo acima das axilas',
+  },
+  { campo: 'torax', label: 'Tórax', dica: 'Na linha das axilas' },
+  {
+    campo: 'coxaProximal',
+    label: 'Coxa proximal esq.',
+    dica: 'Logo onde termina o glúteo, relaxada',
+  },
+  {
+    campo: 'panturrilha',
+    label: 'Panturrilha relaxada',
+    dica: 'Na parte mais larga da perna',
+  },
+  {
+    campo: 'antebraco',
+    label: 'Antebraço',
+    dica: 'Logo abaixo do cotovelo, lado não dominante. Pode contrair',
+  },
+  { campo: 'punho', label: 'Punho', dica: 'Lado não dominante' },
 ]
 
 export const MEDIDAS_EXTRAS: Record<Sexo, Medida[]> = {
-  feminino: [{ campo: 'abdomen', label: 'Abdômen' }, ...MEDIDAS_PROTOCOLO],
+  feminino: [ABDOMEN, ...MEDIDAS_PROTOCOLO],
   masculino: MEDIDAS_PROTOCOLO,
 }

@@ -1,17 +1,10 @@
 import { Button } from '@/components/ui/button'
 import { Segmented } from '@/components/ui/segmented'
-import { MEDIDAS, MEDIDAS_EXTRAS, SEXOS } from './constants'
+import { GUIA_MEDIDAS, MEDIDAS, MEDIDAS_EXTRAS, SEXOS } from './constants'
 import { calcularGordura } from './formulas'
 import { NumberField } from './number-field'
 import { formatar } from './utils'
-import type { AtualizarCampo, DadosCalculadora, Sexo } from './types'
-
-const DICA_MEDIDA: Record<Sexo, string> = {
-  feminino:
-    'Cintura na parte mais fina do tronco, quadril na parte mais larga do bumbum e pescoço logo abaixo do pomo.',
-  masculino:
-    'Abdômen na altura do umbigo e pescoço logo abaixo do pomo de adão.',
-}
+import type { AtualizarCampo, DadosCalculadora } from './types'
 
 type GorduraFormProps = {
   dados: DadosCalculadora
@@ -36,7 +29,7 @@ export const GorduraForm = ({
         onChange={(sexo) => onChange('sexo', sexo)}
       />
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 items-start gap-3">
         <NumberField
           form="gordura"
           campo="altura"
@@ -60,6 +53,7 @@ export const GorduraForm = ({
             campo={medida.campo}
             label={medida.label}
             sufixo="cm"
+            dica={medida.dica}
             dados={dados}
             onChange={onChange}
           />
@@ -67,18 +61,25 @@ export const GorduraForm = ({
       </div>
 
       <p className="text-xs leading-relaxed text-muted-foreground">
-        📏 {DICA_MEDIDA[dados.sexo]} Fita rente à pele, sem apertar.
+        📏 Fita rente à pele, sem apertar.
       </p>
 
       <div className="flex flex-col gap-3 rounded-lg border border-border p-3">
         <div className="flex flex-col gap-0.5">
           <span className="text-sm font-medium">Medidas extras</span>
           <span className="text-xs text-muted-foreground">
-            Protocolo da nutri, só pra acompanhar — não entram no cálculo.
-            Antebraço e punho do lado não dominante.
+            Protocolo da nutri, só pra acompanhar — não entram no cálculo.{' '}
+            <a
+              href={GUIA_MEDIDAS}
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-primary underline-offset-2 hover:underline"
+            >
+              Ver guia de como medir
+            </a>
           </span>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 items-start gap-3">
           {MEDIDAS_EXTRAS[dados.sexo].map((medida) => (
             <NumberField
               form="gordura"
@@ -86,6 +87,7 @@ export const GorduraForm = ({
               campo={medida.campo}
               label={medida.label}
               sufixo="cm"
+              dica={medida.dica}
               dados={dados}
               onChange={onChange}
             />
