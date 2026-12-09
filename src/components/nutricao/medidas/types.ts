@@ -9,7 +9,6 @@ export type CampoMedicao =
   | 'coxa'
   | 'braco'
   | 'bracoEsquerdo'
-  | 'bracoDireito'
   | 'bracoEsquerdoContraido'
   | 'ombro'
   | 'torax'

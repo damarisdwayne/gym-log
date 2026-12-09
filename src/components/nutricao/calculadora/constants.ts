@@ -26,7 +26,6 @@ export const DADOS_INICIAIS: DadosCalculadora = {
   coxa: '',
   braco: '',
   bracoEsquerdo: '',
-  bracoDireito: '',
   bracoEsquerdoContraido: '',
   ombro: '',
   torax: '',

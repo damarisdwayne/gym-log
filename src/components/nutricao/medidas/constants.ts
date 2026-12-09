@@ -18,7 +18,6 @@ export const CAMPOS_MEDICAO: CampoInfo[] = [
   { campo: 'abdomenInferior', label: 'Abdômen inferior', sufixo: 'cm' },
   { campo: 'bracoEsquerdo', label: 'Braço esq. relaxado', sufixo: 'cm' },
   { campo: 'bracoEsquerdoContraido', label: 'Braço esq. contraído', sufixo: 'cm' },
-  { campo: 'bracoDireito', label: 'Braço dir. relaxado', sufixo: 'cm' },
   { campo: 'ombro', label: 'Ombro', sufixo: 'cm' },
   { campo: 'torax', label: 'Tórax', sufixo: 'cm' },
   { campo: 'coxaProximal', label: 'Coxa proximal esq.', sufixo: 'cm' },
