@@ -9,7 +9,7 @@ export type SegmentedOption<T extends string> = {
 
 type SegmentedProps<T extends string> = {
   options: SegmentedOption<T>[]
-  value: T
+  value: T | null
   label: string
   onChange: (value: T) => void
   className?: string

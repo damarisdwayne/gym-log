@@ -1,7 +1,13 @@
-import type { Foto, GrupoFotos } from './types'
+import { POSES } from './constants'
+import type { Foto, GrupoFotos, Pose } from './types'
 
 const LADO_MAXIMO = 1600
 const QUALIDADE = 0.82
+
+const ORDEM_POSE = POSES.map(({ value }) => value)
+
+const ordemDaFoto = (foto: Foto) =>
+  foto.pose ? ORDEM_POSE.indexOf(foto.pose) : ORDEM_POSE.length
 
 export const redimensionar = async (arquivo: File): Promise<Blob> => {
   const bitmap = await createImageBitmap(arquivo)
@@ -30,6 +36,20 @@ export const agruparPorData = (fotos: Foto[]): GrupoFotos[] => {
     .sort(([a], [b]) => b.localeCompare(a))
     .map(([data, doDia]) => ({
       data,
-      fotos: doDia.sort((a, b) => a.criadaEm - b.criadaEm),
+      fotos: doDia.sort(
+        (a, b) => ordemDaFoto(a) - ordemDaFoto(b) || a.criadaEm - b.criadaEm,
+      ),
     }))
 }
+
+export const fotoDaPose = (fotos: Foto[], data: string, pose: Pose) =>
+  fotos
+    .filter((foto) => foto.data === data && foto.pose === pose)
+    .sort((a, b) => b.criadaEm - a.criadaEm)[0]
+
+export const datasDaPose = (fotos: Foto[], pose: Pose) =>
+  [
+    ...new Set(
+      fotos.filter((foto) => foto.pose === pose).map((foto) => foto.data),
+    ),
+  ].sort()

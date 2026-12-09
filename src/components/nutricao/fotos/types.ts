@@ -1,7 +1,10 @@
+export type Pose = 'frente' | 'ladoEsquerdo' | 'ladoDireito' | 'costas'
+
 export type FotoSalva = {
   id: string
   data: string
   criadaEm: number
+  pose?: Pose
   imagem: Blob
 }
 

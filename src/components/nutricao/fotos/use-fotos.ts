@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { apagarFoto, gravarFoto, listarFotos } from './db'
-import type { Foto, FotoSalva } from './types'
+import { apagarFoto, atualizarPose, gravarFoto, listarFotos } from './db'
+import type { Foto, FotoSalva, Pose } from './types'
 import { redimensionar } from './utils'
 
 const paraFoto = ({ imagem, ...resto }: FotoSalva): Foto => ({
@@ -38,24 +38,27 @@ export const useFotos = () => {
   }, [registrar])
 
   const adicionar = useCallback(
-    async (data: string, arquivos: File[]) => {
-      const salvas = await Promise.all(
-        arquivos.map(async (arquivo, indice) => {
-          const salva: FotoSalva = {
-            id: crypto.randomUUID(),
-            data,
-            criadaEm: Date.now() + indice,
-            imagem: await redimensionar(arquivo),
-          }
-          await gravarFoto(salva)
-          return salva
-        }),
-      )
-      const novas = registrar(salvas)
-      setFotos((atuais) => [...atuais, ...novas])
+    async (data: string, pose: Pose, arquivo: File) => {
+      const salva: FotoSalva = {
+        id: crypto.randomUUID(),
+        data,
+        pose,
+        criadaEm: Date.now(),
+        imagem: await redimensionar(arquivo),
+      }
+      await gravarFoto(salva)
+      const [nova] = registrar([salva])
+      setFotos((atuais) => [...atuais, nova])
     },
     [registrar],
   )
+
+  const mudarPose = useCallback(async (id: string, pose: Pose) => {
+    await atualizarPose(id, pose)
+    setFotos((atuais) =>
+      atuais.map((foto) => (foto.id === id ? { ...foto, pose } : foto)),
+    )
+  }, [])
 
   const remover = useCallback(async (foto: Foto) => {
     await apagarFoto(foto.id)
@@ -64,5 +67,5 @@ export const useFotos = () => {
     setFotos((atuais) => atuais.filter((item) => item.id !== foto.id))
   }, [])
 
-  return { fotos, carregando, adicionar, remover }
+  return { fotos, carregando, adicionar, mudarPose, remover }
 }

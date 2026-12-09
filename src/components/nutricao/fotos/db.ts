@@ -1,4 +1,4 @@
-import type { FotoSalva } from './types'
+import type { FotoSalva, Pose } from './types'
 
 const DB_NOME = 'gym-log'
 const DB_VERSAO = 1
@@ -35,3 +35,10 @@ export const gravarFoto = (foto: FotoSalva) =>
 
 export const apagarFoto = (id: string) =>
   transacao('readwrite', (store) => store.delete(id))
+
+export const atualizarPose = async (id: string, pose: Pose) => {
+  const foto = await transacao<FotoSalva | undefined>('readonly', (store) =>
+    store.get(id),
+  )
+  if (foto) await gravarFoto({ ...foto, pose })
+}
