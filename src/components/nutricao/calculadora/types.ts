@@ -25,7 +25,6 @@ export type CampoNumerico =
   | 'bracoEsquerdo'
   | 'bracoDireito'
   | 'bracoEsquerdoContraido'
-  | 'bracoDireitoContraido'
   | 'ombro'
   | 'torax'
   | 'coxaProximal'

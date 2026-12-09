@@ -11,7 +11,6 @@ export type CampoMedicao =
   | 'bracoEsquerdo'
   | 'bracoDireito'
   | 'bracoEsquerdoContraido'
-  | 'bracoDireitoContraido'
   | 'ombro'
   | 'torax'
   | 'coxaProximal'
