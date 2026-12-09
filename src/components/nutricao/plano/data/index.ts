@@ -1,16 +1,12 @@
 import type { Dieta, Plano } from '../types'
-import { DIETA_DOM } from './domingo'
-import { DIETA_SAB, DIETA_SAB_CHURRASCO } from './sabado'
-import { DIETA_SEG_SEX } from './seg-sex'
+import { PLANO_2026_10 } from './2026-10'
+import { PLANO_2026_12 } from './2026-12'
 
-export const PLANO: Plano = {
-  prescritoEm: '09/10/2026',
-  nutricionista: 'Thiago Chiqueto',
-  orientacoes: ['Tomar de 2 a 3 litros de água por dia'],
-  dietas: [DIETA_SEG_SEX, DIETA_SAB, DIETA_SAB_CHURRASCO, DIETA_DOM],
-}
+export const PLANOS: Plano[] = [PLANO_2026_12, PLANO_2026_10]
 
-export const DIETA_PADRAO = DIETA_SEG_SEX
+export const PLANO = PLANOS[0]
 
-export const dietaDoDia = (dia = new Date().getDay()): Dieta =>
-  PLANO.dietas.find((dieta) => dieta.dias.includes(dia)) ?? DIETA_PADRAO
+export const DIETA_PADRAO = PLANO.dietas[0]
+
+export const dietaDoDia = (plano: Plano, dia = new Date().getDay()): Dieta =>
+  plano.dietas.find((dieta) => dieta.dias.includes(dia)) ?? plano.dietas[0]

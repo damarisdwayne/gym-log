@@ -1,25 +1,25 @@
 import type { Ficha } from '@/components/fichas'
 import { GUIA_MEDIDAS } from './calculadora'
-import { PLANO } from './plano'
+import { PLANOS } from './plano'
 import { EBOOKS } from './receitas'
 import { EBOOK_RS7 } from './rs7/constants'
 
-const PLANOS_ALIMENTARES: Ficha[] = PLANO.dietas.map(
-  ({ id, titulo, calorias, macros, tamanho, arquivo }) => ({
-    id: `nutricao-plano-alimentar-${id}`,
-    titulo: `Plano alimentar · ${titulo}`,
-    descricao: `${PLANO.prescritoEm} · ${calorias} kcal · P ${Math.round(macros.proteinas)}g · C ${Math.round(macros.carboidratos)}g · L ${Math.round(macros.lipideos)}g`,
+const PLANOS_ALIMENTARES: Ficha[] = PLANOS.flatMap((plano, indice) =>
+  plano.dietas.map(({ id, titulo, calorias, macros, tamanho, arquivo }) => ({
+    id: `nutricao-plano-alimentar-${plano.id}-${id}`,
+    titulo: `${indice === 0 ? 'Plano alimentar' : 'Plano anterior'} · ${titulo}`,
+    descricao: `${plano.prescritoEm} · ${calorias} kcal · P ${Math.round(macros.proteinas)}g · C ${Math.round(macros.carboidratos)}g · L ${Math.round(macros.lipideos)}g`,
     tipo: 'cardapio',
     tamanho,
     arquivo,
-  }),
+  })),
 )
 
 export const ARQUIVOS: Ficha[] = [
   ...PLANOS_ALIMENTARES,
   {
     id: 'nutricao-plano-alimentar-anterior',
-    titulo: 'Plano alimentar anterior',
+    titulo: 'Plano alimentar de junho',
     descricao: '02/06/2026 · 1579 kcal · P 114g · C 170g · L 52g',
     tipo: 'cardapio',
     tamanho: '61 KB',

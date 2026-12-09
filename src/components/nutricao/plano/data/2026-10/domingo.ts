@@ -1,6 +1,6 @@
-import type { Dieta, Refeicao } from '../types'
-import { ALMOCO, cafeDaManha, JANTAR_FIM_DE_SEMANA, macros } from './refeicoes'
-import { porcao, TROCAS_BANANA } from './trocas'
+import type { Dieta, Refeicao } from '../../types'
+import { ALMOCO, cafeDaManha, JANTAR_FIM_DE_SEMANA, macros } from '../refeicoes'
+import { porcao, TROCAS_BANANA } from '../trocas'
 
 const REFEICAO_DA_TARDE: Refeicao = {
   id: 'refeicao-da-tarde',

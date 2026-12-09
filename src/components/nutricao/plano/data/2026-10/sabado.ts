@@ -1,6 +1,6 @@
-import type { Dieta, Refeicao } from '../types'
-import { CAFE_COM_IOGURTE, cafeComBanana, cafeDaManha, JANTAR_FIM_DE_SEMANA, macros, WHEY_DUX } from './refeicoes'
-import { A_VONTADE, porcao } from './trocas'
+import type { Dieta, Refeicao } from '../../types'
+import { CAFE_COM_IOGURTE, cafeComBanana, cafeDaManha, JANTAR_FIM_DE_SEMANA, macros, WHEY_DUX } from '../refeicoes'
+import { A_VONTADE, porcao } from '../trocas'
 
 const CAFE_DE_SABADO = cafeDaManha([cafeComBanana(WHEY_DUX, 390, macros(27.8, 55.9, 7.3)), CAFE_COM_IOGURTE])
 

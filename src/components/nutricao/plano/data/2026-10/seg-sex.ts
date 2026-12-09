@@ -1,4 +1,4 @@
-import type { Alimento, Dieta, Macros, Opcao, Refeicao } from '../types'
+import type { Alimento, Dieta, Macros, Opcao, Refeicao } from '../../types'
 import {
   ALMOCO,
   CAFE_COM_IOGURTE,
@@ -6,30 +6,12 @@ import {
   cafeDaManha,
   hamburguer,
   jantar,
+  JEJUM,
   macros,
   RAP_10_COM_FRANGO,
   WHEY_GROWTH,
-} from './refeicoes'
-import { A_VONTADE, porcao, TROCAS_CASTANHA } from './trocas'
-
-const JEJUM: Refeicao = {
-  id: 'jejum',
-  nome: 'Jejum',
-  atalho: 'Jejum',
-  emoji: '💧',
-  opcoes: [
-    {
-      id: 'jejum-1',
-      titulo: 'Opção 1',
-      calorias: 49,
-      macros: macros(1, 12, 0),
-      alimentos: [
-        porcao('Ameixa preta sem caroço (Celmar)', '3 unidades médias', '30 g'),
-        porcao('Água', '1 copo americano duplo', '240 ml'),
-      ],
-    },
-  ],
-}
+} from '../refeicoes'
+import { A_VONTADE, porcao, TROCAS_CASTANHA } from '../trocas'
 
 const REQUEIJAO = porcao('Requeijão light (Tirolez)', '1 colher de sopa', '30 g')
 const MUCARELA = porcao('Queijo muçarela', '1 fatia', '20 g')

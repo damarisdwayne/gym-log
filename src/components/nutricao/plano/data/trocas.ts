@@ -67,6 +67,11 @@ export const TROCAS_ARROZ: Porcao[] = [
   porcao('Arroz integral cozido', '1,7 escumadeira cheia', '144 g'),
 ]
 
+export const TROCAS_ARROZ_COM_MACARRAO: Porcao[] = [
+  porcao('Macarrão cozido', '2,5 colheres de servir cheias', '125 g'),
+  ...TROCAS_ARROZ,
+]
+
 export const TROCAS_FEIJAO: Porcao[] = [
   porcao('Ervilha cozida', '2 colheres de servir cheias', '76 g'),
   porcao('Grão-de-bico cozido', '2 colheres de sopa', '48 g'),

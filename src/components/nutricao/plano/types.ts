@@ -51,6 +51,7 @@ export type Dieta = {
 }
 
 export type Plano = {
+  id: string
   prescritoEm: string
   nutricionista: string
   orientacoes: string[]
